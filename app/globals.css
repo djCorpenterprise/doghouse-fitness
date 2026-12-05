@@ -456,6 +456,8 @@ button { cursor: pointer; font-family: inherit; }
 }
 
 .cart-checkout-btn {
+  display: block;
+  text-align: center;
   width: 100%;
   font-family: 'Barlow Condensed', sans-serif;
   font-size: 13px;
@@ -469,7 +471,8 @@ button { cursor: pointer; font-family: inherit; }
   transition: opacity 0.2s;
 }
 
-.cart-checkout-btn:hover { opacity: 0.86; }
+.cart-checkout-btn:not(:disabled):hover { opacity: 0.86; }
+.cart-checkout-btn:disabled { opacity: 0.5; cursor: default; }
 
 /* ===== TOAST ===== */
 .toast {

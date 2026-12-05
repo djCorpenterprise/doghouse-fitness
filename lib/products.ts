@@ -6,6 +6,7 @@ export interface Product {
   img: string
   imgLg: string
   droppingFirst: boolean
+  orderable?: boolean
   sizes: string[]
   description: string
   details: string[]
@@ -17,10 +18,11 @@ export const FITNESS_PRODUCTS: Product[] = [
     id: 'f_cap_black',
     slug: 'rope-cap',
     name: 'Rope Cap',
-    price: 44,
+    price: 29,
     img: '/images/f_cap_black.png',
     imgLg: '/images/f_cap_black.png',
-    droppingFirst: true,
+    droppingFirst: false,
+    orderable: true,
     sizes: ['One Size'],
     description: 'The Dog House Fitness rope cap. Performance fabric, curved brim, woven rope detail, and the DHF patch front and center. Built to wear to the gym, the field, or anywhere the pack runs.',
     details: [
@@ -37,10 +39,11 @@ export const FITNESS_PRODUCTS: Product[] = [
     id: 'f_cap_camo',
     slug: 'camo-cap',
     name: 'Camo Cap',
-    price: 44,
+    price: 29,
     img: '/images/f_cap_camo.png',
     imgLg: '/images/f_cap_camo.png',
-    droppingFirst: true,
+    droppingFirst: false,
+    orderable: true,
     sizes: ['One Size'],
     description: 'Same DHF patch, same build — wrapped in dye-sublimated desert camo. For the ones who move a little different.',
     details: [
@@ -61,6 +64,7 @@ export const FITNESS_PRODUCTS: Product[] = [
     img: '/images/f_tee.png',
     imgLg: '/images/f_tee_lg.png',
     droppingFirst: false,
+    orderable: true,
     sizes: ['L', 'XL'],
     description: 'Heavyweight 240-280 GSM, 100% cotton, garment dyed black. Oversized boxy fit with dropped shoulders. "DOG HOUSE" silicone heat transfer on the left chest, full "Dog Days" back graphic in DTG/puff ink with a vintage washed finish. Woven neck label inside.',
     details: [
@@ -83,6 +87,7 @@ export const FITNESS_PRODUCTS: Product[] = [
     img: '/images/f_zip.png',
     imgLg: '/images/f_zip_lg.png',
     droppingFirst: false,
+    orderable: true,
     sizes: ['L', 'XL'],
     description: 'Heavyweight 450-500 GSM, 100% cotton fleece, garment dyed black. Oversized boxy fit with drop shoulders. "DOG HOUSE" silicone heat transfer on the left chest. Full "Dog Days" back graphic shoulder to shoulder in DTG/puff ink vintage finish. Heavy duty YKK zipper. Woven Dog House Fitness neck label inside.',
     details: [
@@ -107,6 +112,7 @@ export const FITNESS_PRODUCTS: Product[] = [
     img: '/images/f_sweat.png',
     imgLg: '/images/f_sweat_lg.png',
     droppingFirst: false,
+    orderable: true,
     sizes: ['L', 'XL'],
     description: 'Heavyweight 450-500 GSM, 100% cotton fleece. Oversized relaxed fit with elastic waistband and drawcord. "DOG HOUSE" raised silicone rubber heat transfer on the left hip — matte black finish, raised 3D texture. Deep side pockets, single back pocket, ribbed cuffs.',
     details: [
@@ -129,6 +135,7 @@ export const FITNESS_PRODUCTS: Product[] = [
     img: '/images/f_tank.png',
     imgLg: '/images/f_tank_lg.png',
     droppingFirst: false,
+    orderable: true,
     sizes: ['L', 'XL'],
     description: 'Premium ribbed 92% cotton / 8% spandex. Tight athletic fit that contours to the chest, shoulders, and arms. High armholes. Garment dyed black. Embroidered DHF logo on the back neck. Size up if you prefer a looser fit.',
     details: [
@@ -152,6 +159,7 @@ export const FITNESS_PRODUCTS: Product[] = [
     img: '/images/f_beanie.png',
     imgLg: '/images/f_beanie_lg.png',
     droppingFirst: false,
+    orderable: true,
     sizes: ['One Size'],
     description: '100% soft-touch acrylic, 1x1 rib knit, 12 gauge midweight. Double layer with 3" cuff. Embroidered DHF patch with merrow border on the cuff. Interior label reads "Dog House Fitness / Built Different." Available in Black, Charcoal, and Bone.',
     details: [
@@ -189,6 +197,21 @@ export const FITNESS_PRODUCTS: Product[] = [
     collection: 'Dog Days — Drop 001',
   },
 ]
+
+export const FITNESS_KIT: Product = {
+  id: 'f_kit',
+  slug: 'complete-kit',
+  name: 'Complete Kit',
+  price: 225,
+  img: '/images/collection_card.png',
+  imgLg: '/images/collection_card.png',
+  droppingFirst: false,
+  orderable: true,
+  sizes: ['L', 'XL'],
+  description: 'The Dog Days Tee, Zip Hoodie, Joggers, Men’s Tank Top, and DHF Beanie. Your selected size applies to all four apparel pieces. The beanie is one size.',
+  details: ['Tee', 'Zip Hoodie', 'Joggers', 'Men’s Tank Top', 'DHF Beanie'],
+  collection: 'Dog Days — Drop 001',
+}
 
 export const GOLF_PRODUCTS: Product[] = [
   {

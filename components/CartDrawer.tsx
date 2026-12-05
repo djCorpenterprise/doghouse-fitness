@@ -17,10 +17,20 @@ export default function CartDrawer() {
     return () => { document.body.style.overflow = '' }
   }, [isOpen])
 
-  const handleCheckout = () => {
-    if (count === 0) return
-    alert('Secure checkout coming at launch.')
-  }
+  const orderBody = [
+    'Hi Dog House Fitness,',
+    '',
+    'I’d like to order:',
+    ...items.map(item => `${item.qty} × ${item.name} @ ${money(item.price)} each = ${money(item.price * item.qty)}`),
+    '',
+    `Merchandise subtotal: ${money(total)}`,
+    '',
+    'Name:',
+    'Shipping ZIP code:',
+    '',
+    'Please confirm availability, shipping, and payment details.',
+  ].join('\r\n')
+  const orderLink = `mailto:dante@doghouse.fitness?subject=${encodeURIComponent('Dog House Fitness order request')}&body=${encodeURIComponent(orderBody)}`
 
   return (
     <>
@@ -61,11 +71,13 @@ export default function CartDrawer() {
             <span className="cart-subtotal-amt">{money(total)}</span>
           </div>
           <p className="cart-note">
-            Pre-launch — limited quantities. Secure checkout via Chase opens at drop. Taxes &amp; shipping calculated at checkout.
+            Limited Quantity. Send your order request from your email app. We’ll reply to confirm availability, shipping, and payment.
           </p>
-          <button className="cart-checkout-btn" onClick={handleCheckout}>
-            Checkout
-          </button>
+          {count > 0 ? (
+            <a className="cart-checkout-btn" href={orderLink}>Email Order Request</a>
+          ) : (
+            <button className="cart-checkout-btn" disabled>Email Order Request</button>
+          )}
         </div>
       </aside>
     </>
