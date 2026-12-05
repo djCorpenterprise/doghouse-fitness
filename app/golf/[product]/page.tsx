@@ -1,30 +1,13 @@
 'use client'
 
-import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { GOLF_PRODUCTS } from '@/lib/products'
-import { useCart } from '@/context/CartContext'
-import { showToast } from '@/components/Toast'
 
 export default function GolfProductPage({ params }: { params: { product: string } }) {
   const product = GOLF_PRODUCTS.find(p => p.slug === params.product)
   if (!product) notFound()
-
-  const { addItem } = useCart()
-  const [selectedSize, setSelectedSize] = useState<string | null>(
-    product.sizes.length === 1 ? product.sizes[0] : null
-  )
-  const [sizeError, setSizeError] = useState(false)
-
-  const handleAdd = () => {
-    if (!selectedSize) { setSizeError(true); return }
-    setSizeError(false)
-    const id = product.sizes.length > 1 ? `${product.id}_${selectedSize}` : product.id
-    addItem({ id, name: `${product.name}${selectedSize !== 'One Size' ? ` — ${selectedSize}` : ''}`, price: product.price, img: product.img })
-    showToast(`${product.name} added`)
-  }
 
   return (
     <div className="pdp">
@@ -57,36 +40,7 @@ export default function GolfProductPage({ params }: { params: { product: string 
 
           <p className="pdp-desc">{product.description}</p>
 
-          {product.sizes.length > 1 && (
-            <div className="pdp-sizes">
-              <div className={`pdp-sizes-label${sizeError ? ' error' : ''}`}>
-                {sizeError ? 'Please select a size' : 'Select Size'}
-              </div>
-              <div className="pdp-size-btns">
-                {product.sizes.map(size => (
-                  <button
-                    key={size}
-                    className={`pdp-size-btn${selectedSize === size ? ' selected' : ''}`}
-                    onClick={() => { setSelectedSize(size); setSizeError(false) }}
-                  >
-                    {size}
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {product.sizes.length === 1 && product.sizes[0] === 'One Size' && (
-            <div className="pdp-one-size">One Size Fits Most</div>
-          )}
-
-          <button className="pdp-add-btn" onClick={handleAdd}>
-            Add to Cart — ${product.price}
-          </button>
-
-          <div className="pdp-note">
-            Coming Soon. Add to cart and be ready at the drop.
-          </div>
+          <div className="pdp-note">Coming Soon. Golf orders open at a later drop.</div>
 
           <div className="pdp-details">
             <div className="pdp-details-title">Details</div>
