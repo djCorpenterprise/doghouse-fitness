@@ -1,10 +1,11 @@
 import ProductCard from '@/components/ProductCard'
-import { FITNESS_PRODUCTS } from '@/lib/products'
+import Link from 'next/link'
+import { FITNESS_KIT, FITNESS_PRODUCTS } from '@/lib/products'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Dog House Fitness — Coming Soon',
-  description: 'Dog Days Collection 001. Built different, made in limited runs. Hats drop first.',
+  title: 'Dog House Fitness — Dog Days Collection',
+  description: 'Dog Days Collection 001. Built different, made in limited runs. Order from the Dog Days collection by email.',
 }
 
 export default function FitnessPage() {
@@ -19,21 +20,21 @@ export default function FitnessPage() {
       {/* ANNOUNCE BAR */}
       <div className="announce-bar">
         <span className="announce-dot" />
-        <span className="announce-text">Dog Days — Drop 001 &nbsp;·&nbsp; Coming Soon &nbsp;·&nbsp; Hats Dropping First</span>
+        <span className="announce-text">Dog Days — Drop 001 &nbsp;·&nbsp; Limited Quantity</span>
       </div>
 
       {/* COMPLETE KIT BANNER */}
       <div className="kit-banner">
-        <div className="kit-banner-inner">
+        <Link className="kit-banner-inner" href={`/fitness/${FITNESS_KIT.slug}`}>
           <div className="kit-left">
             <div className="kit-label">Complete Kit</div>
             <div className="kit-items">Tee · Zip Hoodie · Joggers · Tank · Beanie</div>
           </div>
           <div className="kit-right">
-            <span className="kit-price">$225</span>
-            <span className="kit-save">Save $42 vs individual</span>
+            <span className="kit-price">${FITNESS_KIT.price}</span>
+            <span className="kit-save">Limited Quantity · Shop →</span>
           </div>
-        </div>
+        </Link>
       </div>
 
       {/* COLLECTION */}
@@ -52,7 +53,7 @@ export default function FitnessPage() {
             name={p.name}
             price={p.price}
             img={p.img}
-            droppingFirst={p.droppingFirst}
+            orderable={p.orderable}
             href={`/fitness/${p.slug}`}
           />
         ))}
