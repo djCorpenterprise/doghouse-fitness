@@ -10,16 +10,17 @@ interface Props {
   price: number
   img: string
   droppingFirst?: boolean
+  orderable?: boolean
   href: string
 }
 
-export default function ProductCard({ name, price, img, droppingFirst, href }: Props) {
+export default function ProductCard({ name, price, img, droppingFirst, orderable, href }: Props) {
   return (
     <Link href={href} className="pcard">
       <div className="pcard-img-wrap">
         <Image src={img} alt={name} fill sizes="(max-width:500px) 50vw, (max-width:1000px) 25vw, 320px" style={{ objectFit: 'cover', objectPosition: 'top' }} />
         <div className="badges">
-          <span className="badge-soon">Coming Soon</span>
+          <span className="badge-soon">{orderable ? 'Limited Quantity' : 'Coming Soon'}</span>
           {droppingFirst && <span className="badge-first">Dropping First</span>}
         </div>
       </div>
