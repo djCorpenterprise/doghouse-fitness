@@ -4,12 +4,12 @@ import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { FITNESS_PRODUCTS } from '@/lib/products'
+import { FITNESS_KIT, FITNESS_PRODUCTS } from '@/lib/products'
 import { useCart } from '@/context/CartContext'
 import { showToast } from '@/components/Toast'
 
 export default function FitnessProductPage({ params }: { params: { product: string } }) {
-  const product = FITNESS_PRODUCTS.find(p => p.slug === params.product)
+  const product = [...FITNESS_PRODUCTS, FITNESS_KIT].find(p => p.slug === params.product)
   if (!product) notFound()
 
   const { addItem } = useCart()
@@ -19,10 +19,11 @@ export default function FitnessProductPage({ params }: { params: { product: stri
   const [sizeError, setSizeError] = useState(false)
 
   const handleAdd = () => {
+    if (!product.orderable) return
     if (!selectedSize) { setSizeError(true); return }
     setSizeError(false)
     const id = product.sizes.length > 1 ? `${product.id}_${selectedSize}` : product.id
-    addItem({ id, name: `${product.name}${selectedSize !== 'One Size' ? ` — ${selectedSize}` : ''}`, price: product.price, img: product.img })
+    addItem(id)
     showToast(`${product.name} added`)
   }
 
@@ -46,10 +47,7 @@ export default function FitnessProductPage({ params }: { params: { product: stri
             style={{ objectFit: 'cover', objectPosition: 'top' }}
             priority
           />
-          {product.droppingFirst && (
-            <span className="pdp-badge-first">Dropping First</span>
-          )}
-          <span className="pdp-badge-soon">Coming Soon</span>
+          <span className="pdp-badge-soon">{product.orderable ? 'Limited Quantity' : 'Coming Soon'}</span>
         </div>
 
         {/* INFO */}
@@ -61,7 +59,7 @@ export default function FitnessProductPage({ params }: { params: { product: stri
           <p className="pdp-desc">{product.description}</p>
 
           {/* SIZE SELECTOR */}
-          {product.sizes.length > 1 && (
+          {product.orderable && product.sizes.length > 1 && (
             <div className="pdp-sizes">
               <div className={`pdp-sizes-label${sizeError ? ' error' : ''}`}>
                 {sizeError ? 'Please select a size' : 'Select Size'}
@@ -85,12 +83,14 @@ export default function FitnessProductPage({ params }: { params: { product: stri
           )}
 
           {/* ADD TO CART */}
-          <button className="pdp-add-btn" onClick={handleAdd}>
-            Add to Cart — ${product.price}
-          </button>
+          {product.orderable && (
+            <button className="pdp-add-btn" onClick={handleAdd}>
+              Add to Cart — ${product.price}
+            </button>
+          )}
 
           <div className="pdp-note">
-            Coming Soon. Add to cart and be ready at the drop.
+            {product.orderable ? 'Order by email from your cart.' : 'Coming Soon. Available at a later drop.'}
           </div>
 
           {/* DETAILS */}
